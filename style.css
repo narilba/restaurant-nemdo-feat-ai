@@ -1,0 +1,416 @@
+/* css pour le restaurant nemdo */
+/* utilise par toutes les pages */
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1A0A00;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #FDF6E3;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ======== NAVBAR ======== */
+
+.barre-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+    background: #1A0A00;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: #C9A84C;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.logo span {
+    color: #FFFFFF;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.liste-nav {
+    display: flex;
+    list-style: none;
+    gap: 10px;
+    align-items: center;
+}
+
+.liste-nav li {
+    position: relative;
+}
+
+.liste-nav li a {
+    display: block;
+    padding: 8px 18px;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    transition: color 0.3s;
+}
+
+.liste-nav li a:hover {
+    color: #C9A84C;
+}
+
+/* la petite ligne en dessous au survol */
+.liste-nav li a::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: #C9A84C;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    margin-top: 2px;
+}
+
+.liste-nav li a:hover::after {
+    transform: scaleX(1);
+}
+
+/* lien de la page courante */
+.liste-nav li a.actif {
+    color: #C9A84C;
+}
+
+.liste-nav li a.actif::after {
+    transform: scaleX(1);
+}
+
+
+/* -------- sous menu --------- */
+
+.a-sous-menu {
+    position: relative;
+}
+
+.sous-menu {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: #1A0A00;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 4px;
+    padding: 10px 0;
+    min-width: 160px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+    /* délai avant disparition pour laisser le temps de glisser */
+    transition-delay: 0s;
+}
+
+/* pont invisible entre le lien et le sous-menu */
+.a-sous-menu::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 16px;
+}
+
+.a-sous-menu:hover .sous-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    transition-delay: 0s;
+}
+
+/* délai à la disparition seulement */
+.a-sous-menu:not(:hover) .sous-menu {
+    transition-delay: 0.2s;
+}
+
+.sous-menu li a {
+    display: block;
+    padding: 10px 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.2s;
+}
+
+.sous-menu li a:hover {
+    color: #C9A84C;
+}
+
+/* enlever le trait sous les liens du sous-menu */
+.sous-menu li a::after {
+    display: none;
+}
+
+
+/* ---- bouton reservation ---- */
+
+.btn-reservation {
+    background: #8B0000 !important;
+    color: #FFFFFF !important;
+    padding: 10px 24px !important;
+    border-radius: 2px;
+    letter-spacing: 2px;
+    font-size: 13px !important;
+    transition: background 0.3s !important;
+}
+
+.btn-reservation:hover {
+    background: #C0392B !important;
+}
+
+.btn-reservation::after {
+    display: none !important;
+}
+
+
+/* ======== SECTIONS ======== */
+
+.section {
+    padding: 100px 60px;
+}
+
+.section-label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 16px;
+}
+
+.section-titre {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 32px;
+    line-height: 1.2;
+}
+
+.section-titre em {
+    color: #C9A84C;
+    font-style: italic;
+}
+
+.separateur {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 auto 60px;
+    max-width: 300px;
+}
+
+.separateur::before,
+.separateur::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201, 168, 76, 0.4);
+}
+
+.separateur-icone {
+    color: #C9A84C;
+    font-size: 20px;
+}
+
+
+/* ======== BOUTONS ======== */
+
+.btn-principal {
+    padding: 14px 36px;
+    background: #8B0000;
+    color: #FFFFFF;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    border: 1px solid #8B0000;
+    transition: background 0.3s;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-principal:hover {
+    background: #C0392B;
+    border-color: #C0392B;
+}
+
+.btn-secondaire {
+    padding: 14px 36px;
+    background: transparent;
+    color: #C9A84C;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    transition: border-color 0.3s, background 0.3s;
+    display: inline-block;
+}
+
+.btn-secondaire:hover {
+    background: rgba(201, 168, 76, 0.08);
+    border-color: #C9A84C;
+}
+
+
+/* ======== HEADER DE PAGE (pages interieures) ======== */
+
+.en-tete-page {
+    padding: 160px 60px 80px;
+    text-align: center;
+    background: #2A1000;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.en-tete-page-contenu {
+    position: relative;
+}
+
+.en-tete-page h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 900;
+    color: #FFFFFF;
+}
+
+.en-tete-page h1 em {
+    color: #C9A84C;
+    font-style: italic;
+}
+
+.en-tete-page p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 16px;
+    font-style: italic;
+}
+
+
+/* ======== FOOTER ======== */
+
+footer {
+    background: #120600;
+    border-top: 1px solid rgba(201, 168, 76, 0.2);
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 50px;
+}
+
+.pied-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #C9A84C;
+    margin-bottom: 16px;
+}
+
+.pied-desc {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.8;
+    font-style: italic;
+}
+
+.pied-titre {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 20px;
+}
+
+.pied-liens {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pied-liens li a {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.3s;
+}
+
+.pied-liens li a:hover {
+    color: #C9A84C;
+}
+
+.pied-contact p {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 10px;
+}
+
+.pied-contact p span {
+    color: #E8C87A;
+}
+
+.pied-bas {
+    background: #120600;
+    text-align: center;
+    padding: 20px 60px;
+    border-top: 1px solid rgba(201, 168, 76, 0.08);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.25);
+    letter-spacing: 1px;
+}
+
+
+/* ======== ANIMATIONS ======== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%   { transform: translateX(-50%) translateY(0); }
+    50%  { transform: translateX(-50%) translateY(8px); }
+    100% { transform: translateX(-50%) translateY(0); }
+}
+
+
+
